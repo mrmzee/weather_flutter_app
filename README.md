@@ -90,7 +90,7 @@ Thanks to [Amir Ahmad Adibi](https://github.com/amirahmadadibi), Saman Farzane a
 
 ## License
 
-The source code is released under the [MIT License](LICENSE). The bundled fonts and design assets keep their own licenses.
+The source code is released under the [MIT License](LICENSE). The bundled [Vazirmatn](https://github.com/rastikerdar/vazirmatn) font is under the [SIL Open Font License](assets/fonts/OFL.txt). Design assets keep their own licenses.
 
 ## Author
 

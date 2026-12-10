@@ -88,13 +88,11 @@ flutter:
   # list giving the asset and other descriptors for the font. For
   # example:
   fonts:
-    - family: KalameB
+    - family: Vazirmatn
       fonts:
-        - asset: assets/fonts/KalamehWeb_Bold.ttf
-  
-    - family: KalameR
-      fonts:
-        - asset: assets/fonts/KalamehWeb_Regular.ttf
+        - asset: assets/fonts/Vazirmatn-Regular.ttf
+        - asset: assets/fonts/Vazirmatn-Bold.ttf
+          weight: 700
 
 
   #       - asset: fonts/Schyler-Italic.ttf
