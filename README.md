@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/banner.png" alt="Weather: a Flutter weather app in English and Persian" width="100%">
+</p>
+
 # Weather
 
 [![CI](https://github.com/mrmzee/weather_flutter_app/actions/workflows/ci.yml/badge.svg)](https://github.com/mrmzee/weather_flutter_app/actions/workflows/ci.yml)
