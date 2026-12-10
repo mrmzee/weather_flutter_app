@@ -1,39 +1,38 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hive_flutter/hive_flutter.dart';
-import 'package:weather_flutter_app/bloc/home/home_bloc.dart';
-import 'package:weather_flutter_app/bloc/home/home_event.dart';
-import 'package:weather_flutter_app/data/model/weather_condition_code_model.dart';
-import 'package:weather_flutter_app/data/model/weather_item.dart';
-import 'package:weather_flutter_app/di/di.dart';
-import 'package:weather_flutter_app/ui/home_screen.dart';
-import 'package:weather_flutter_app/util/font_style.dart';
+import 'package:hive_ce_flutter/hive_flutter.dart';
 
-void main() async {
+import 'app/app.dart';
+import 'features/settings/settings_store.dart';
+import 'features/weather/data/city_store.dart';
+import 'features/weather/data/location_service.dart';
+import 'features/weather/data/weather_api.dart';
+import 'features/weather/data/weather_repository.dart';
+
+Future<void> main() async {
+  final binding = WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter();
-  Hive.registerAdapter(WeatherItemAdapter());
-  Hive.registerAdapter(WeatherConditionCodeModelAdapter());
-  await Hive.openBox<WeatherItem>('weatherBox');
-  await getItInit();
-  runApp(const MyApp());
-}
+  final box = await Hive.openBox<dynamic>('weather');
 
-class MyApp extends StatelessWidget {
-  const MyApp({Key? key}) : super(key: key);
+  final dio = Dio(
+    BaseOptions(
+      connectTimeout: const Duration(seconds: 10),
+      receiveTimeout: const Duration(seconds: 10),
+    ),
+  );
+  final repository = WeatherRepository(
+    api: WeatherApi(dio),
+    store: HiveCityStore(box),
+    location: const DeviceLocationService(),
+  );
 
-  @override
-  Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) {
-        final bloc = locator.get<HomeBloc>();
-        bloc.add(WeatherGetHiveDataEvent());
-        return bloc;
-      },
-      child: MaterialApp(
-        theme: MyThemes.appTheme,
-        debugShowCheckedModeBanner: false,
-        home: const HomeScreen(),
+  runApp(
+    WeatherApp(
+      repository: repository,
+      settingsStore: HiveSettingsStore(
+        box,
+        deviceLanguage: binding.platformDispatcher.locale.languageCode,
       ),
-    );
-  }
+    ),
+  );
 }

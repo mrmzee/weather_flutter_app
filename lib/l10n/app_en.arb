@@ -1,0 +1,101 @@
+{
+  "@@locale": "en",
+  "appTitle": "Weather",
+  "addCity": "Add city",
+  "settings": "Settings",
+  "temperatureUnit": "Temperature unit",
+  "language": "Language",
+  "noCities": "No cities yet. Add one to see its weather.",
+  "tryAgain": "Try again",
+  "cityRemoved": "{city} removed",
+  "@cityRemoved": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "undo": "Undo",
+  "searchHint": "Search for a city",
+  "noCityFound": "No city found.",
+  "useMyLocation": "Use my current location",
+  "feelsLike": "Feels like",
+  "humidity": "Humidity",
+  "wind": "Wind",
+  "pressure": "Pressure",
+  "visibility": "Visibility",
+  "airQuality": "Air quality",
+  "sunrise": "Sunrise",
+  "sunset": "Sunset",
+  "next24Hours": "Next 24 hours",
+  "dailyForecast": "Daily forecast",
+  "today": "Today",
+  "updatedAt": "Updated at {time}",
+  "@updatedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "kilometresPerHour": "{value} km/h",
+  "@kilometresPerHour": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "hectopascals": "{value} hPa",
+  "@hectopascals": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "kilometres": "{value} km",
+  "@kilometres": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "percent": "{value}%",
+  "@percent": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "airGood": "Good",
+  "airFair": "Fair",
+  "airModerate": "Moderate",
+  "airPoor": "Poor",
+  "airVeryPoor": "Very poor",
+  "errorOffline": "Please check your internet connection.",
+  "errorTimeout": "The request timed out.",
+  "errorServer": "The weather service is not responding.",
+  "errorUnexpected": "Something went wrong.",
+  "errorLocationDisabled": "Location is turned off on this device.",
+  "errorLocationDenied": "Location permission was not granted.",
+  "conditionClear": "Clear sky",
+  "conditionMainlyClear": "Mainly clear",
+  "conditionPartlyCloudy": "Partly cloudy",
+  "conditionOvercast": "Overcast",
+  "conditionFog": "Fog",
+  "conditionDrizzle": "Drizzle",
+  "conditionRain": "Rain",
+  "conditionShowers": "Rain showers",
+  "conditionSnow": "Snow",
+  "conditionStorm": "Thunderstorm",
+  "uvIndex": "UV index",
+  "errorRateLimited": "Too many requests. Try again in a minute.",
+  "dataAttribution": "Weather data by Open-Meteo.com",
+  "popularCities": "Popular cities",
+  "recentSearches": "Recent searches",
+  "clear": "Clear",
+  "added": "Added"
+}

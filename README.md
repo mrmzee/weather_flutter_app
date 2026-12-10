@@ -1,97 +1,80 @@
-# Weather App
+# Weather
 
-A Flutter weather app with city search, a personal list of cities and offline storage. Data comes from [OpenWeatherMap](https://openweathermap.org/api).
+[![CI](https://github.com/mrmzee/weather_flutter_app/actions/workflows/ci.yml/badge.svg)](https://github.com/mrmzee/weather_flutter_app/actions/workflows/ci.yml)
+![Flutter](https://img.shields.io/badge/Flutter-3.47-02569B?logo=flutter)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-[![Stars](https://img.shields.io/github/stars/mrmzee/weather_flutter_app?style=flat-square)](https://github.com/mrmzee/weather_flutter_app/stargazers)
-![Flutter](https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white)
-![Dart](https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart&logoColor=white)
+A weather app for Android and iOS, in English and Persian. It needs **no API key**: clone and run.
 
 <p>
-  <img src="github_media/Screenshot_1704692846.png" width="260" alt="Home screen with the list of saved cities" />
-  &nbsp;&nbsp;
-  <img src="github_media/Screenshot_1704692828.png" width="260" alt="City search results" />
+  <img src="docs/screenshots/home.png" width="19%" alt="Saved cities">
+  <img src="docs/screenshots/details.png" width="19%" alt="City details">
+  <img src="docs/screenshots/home-fa.png" width="19%" alt="Saved cities in Persian">
+  <img src="docs/screenshots/details-fa.png" width="19%" alt="City details in Persian">
+  <img src="docs/screenshots/search-fa.png" width="19%" alt="Search in Persian">
 </p>
 
 ## Features
 
-- Current temperature, conditions and local time for each saved city
-- City search with region and country, so cities with the same name are easy to tell apart
-- Add cities to the home screen, swipe to remove them
-- Pull to refresh
-- Saved cities are stored on the device with Hive
-- Illustrations that change with the weather and with day or night
-
-On first launch the list starts with Tehran, Dubai, London and New York.
-
-## Download
-
-[Download the demo APK](https://github.com/mrmzee/weather_flutter_app/raw/main/github_media/weather%20moon.apk) (Android)
-
-## Tech stack
-
-| Area | Package |
-| --- | --- |
-| State management | [flutter_bloc](https://pub.dev/packages/flutter_bloc), [equatable](https://pub.dev/packages/equatable) |
-| Networking | [dio](https://pub.dev/packages/dio) |
-| Local storage | [hive](https://pub.dev/packages/hive), [shared_preferences](https://pub.dev/packages/shared_preferences) |
-| Dependency injection | [get_it](https://pub.dev/packages/get_it) |
-| Error handling | [dartz](https://pub.dev/packages/dartz) |
-| Date formatting | [intl](https://pub.dev/packages/intl) |
-
-## Project structure
-
-```
-lib/
-├── bloc/      # Home and search BLoCs
-├── data/      # Data sources, repositories and models
-├── di/        # Dependency registration
-├── ui/        # Screens
-├── widgets/   # Reusable widgets
-└── util/      # Colors, text styles and helpers
-```
-
-The UI talks to BLoCs, BLoCs talk to repositories, and repositories talk to a remote (OpenWeatherMap) or local (Hive) data source.
+- Current weather of your cities, with the local time of each
+- Next 24 hours with a temperature curve and the chance of rain
+- 7-day forecast, air quality, UV index, wind, sunrise and sunset
+- Search as you type in English or Persian, with live temperatures, recent searches and suggestions
+- Add the city you are in
+- Swipe to remove (with undo), long press to reorder, pull to refresh
+- Works offline with the last downloaded data
+- Persian with a right-to-left layout and Solar Hijri dates
+- Celsius or Fahrenheit
 
 ## Getting started
 
-You need Flutter with Dart 3.2.2 or newer, and a free [OpenWeatherMap API key](https://home.openweathermap.org/api_keys).
+You need Flutter 3.47 or newer.
 
-1. Clone the repository:
+```bash
+git clone https://github.com/mrmzee/weather_flutter_app.git
+cd weather_flutter_app
+flutter run
+```
 
-   ```bash
-   git clone https://github.com/mrmzee/weather_flutter_app.git
-   cd weather_flutter_app
-   ```
+## Architecture
 
-2. Put your API key in `lib/util/weather_key.dart`:
+Feature-first, with three layers inside each feature. The UI talks to a repository, never to the network or the database.
 
-   ```dart
-   const apiKey = 'YOUR_API_KEY';
-   ```
+```
+lib/
+├── app/                    # MaterialApp and theme
+├── core/                   # Typed errors
+├── features/
+│   ├── settings/           # Language and temperature unit
+│   └── weather/
+│       ├── domain/         # Immutable models
+│       ├── data/           # API client, storage, location, repository
+│       └── presentation/   # home, search, details, shared
+└── l10n/                   # English and Persian strings
+```
 
-3. Install the packages and run the app:
+| Concern | Package |
+| --- | --- |
+| State management | `flutter_bloc` |
+| Networking | `dio` |
+| Storage | `hive_ce` |
+| Location | `geolocator` |
+| Localization | `flutter_localizations`, `intl`, `shamsi_date` |
 
-   ```bash
-   flutter pub get
-   flutter run
-   ```
+## Tests
 
-## Design
+```bash
+flutter test
+```
 
-The UI is based on this [Figma community design](https://www.figma.com/file/Rdklv04Pfd8tz8vlNkjUT0/Weather-App-UI-Design-(Community)?type=design&node-id=2-1397&mode=design&t=IK6EyKq8dlGGIzav-0).
+Unit tests cover the API parsing, storage models, blocs and cubits. Widget tests cover the main flows with fake data sources. CI also checks formatting, runs the analyzer and builds an Android APK.
 
-## Contributing
+## Data and credits
 
-Issues and pull requests are welcome. Please check the existing issues first and open pull requests against `main`.
-
-## Acknowledgements
-
-Thanks to [Amir Ahmad Adibi](https://github.com/amirahmadadibi), Saman Farzane and [Soheyl Farzane](https://github.com/soheylfarzane) for their help.
+- Weather, air quality and city search: [Open-Meteo](https://open-meteo.com), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The free service is for non-commercial use.
+- City name at your location: [BigDataCloud](https://www.bigdatacloud.com)
+- Font: [Vazirmatn](https://github.com/rastikerdar/vazirmatn), SIL Open Font License
 
 ## License
 
-The source code is released under the [MIT License](LICENSE). The bundled [Vazirmatn](https://github.com/rastikerdar/vazirmatn) font is under the [SIL Open Font License](assets/fonts/OFL.txt). Design assets keep their own licenses.
-
-## Author
-
-[Mohammadreza Mohammadzadeh](https://github.com/mrmzee)
+[MIT](LICENSE)
