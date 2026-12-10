@@ -88,6 +88,10 @@ Issues and pull requests are welcome. Please check the existing issues first and
 
 Thanks to [Amir Ahmad Adibi](https://github.com/amirahmadadibi), Saman Farzane and [Soheyl Farzane](https://github.com/soheylfarzane) for their help.
 
+## License
+
+The source code is released under the [MIT License](LICENSE). The bundled fonts and design assets keep their own licenses.
+
 ## Author
 
 [Mohammadreza Mohammadzadeh](https://github.com/mrmzee)
