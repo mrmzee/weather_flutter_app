@@ -1,96 +1,93 @@
+# Weather App
 
-# Android Weather App with Flutter
+A Flutter weather app with city search, a personal list of cities and offline storage. Data comes from [OpenWeatherMap](https://openweathermap.org/api).
 
-With the help of this source code, you can develop an Android weather app using Flutter. This app assists the user in obtaining weather information for various cities from the  [OpenWeatherMap.Org](https://openweathermap.org/api) website.
+[![Stars](https://img.shields.io/github/stars/mrmzee/weather_flutter_app?style=flat-square)](https://github.com/mrmzee/weather_flutter_app/stargazers)
+![Flutter](https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart&logoColor=white)
 
-Initially, the app displays information for four cities: London, Dubai, New York, and Tehran. Users can remove a city from their list by sliding or dragging the city's icon. Additionally, users can search for and add a city to their list, viewing it on the main page by adding it to the home screen of the app.
+<p>
+  <img src="github_media/Screenshot_1704692846.png" width="260" alt="Home screen with the list of saved cities" />
+  &nbsp;&nbsp;
+  <img src="github_media/Screenshot_1704692828.png" width="260" alt="City search results" />
+</p>
 
-This software is developed using the Dart programming language with the bloc architecture. Hive is utilized for storing information in the device's internal memory.
+## Features
 
+- Current temperature, conditions and local time for each saved city
+- City search with region and country, so cities with the same name are easy to tell apart
+- Add cities to the home screen, swipe to remove them
+- Pull to refresh
+- Saved cities are stored on the device with Hive
+- Illustrations that change with the weather and with day or night
 
-![GitHub all releases](https://img.shields.io/github/downloads/mrmzee/weather_flutter_app/total)
+On first launch the list starts with Tehran, Dubai, London and New York.
 
-![GitHub Org's stars](https://img.shields.io/github/stars/mrmzee%2Fweather_flutter_app)
+## Download
 
-## Screenshots
+[Download the demo APK](https://github.com/mrmzee/weather_flutter_app/raw/main/github_media/weather%20moon.apk) (Android)
 
-![App Screenshot](https://raw.githubusercontent.com/mrmzee/weather_flutter_app/main/github_media/app.jpg)
+## Tech stack
 
+| Area | Package |
+| --- | --- |
+| State management | [flutter_bloc](https://pub.dev/packages/flutter_bloc), [equatable](https://pub.dev/packages/equatable) |
+| Networking | [dio](https://pub.dev/packages/dio) |
+| Local storage | [hive](https://pub.dev/packages/hive), [shared_preferences](https://pub.dev/packages/shared_preferences) |
+| Dependency injection | [get_it](https://pub.dev/packages/get_it) |
+| Error handling | [dartz](https://pub.dev/packages/dartz) |
+| Date formatting | [intl](https://pub.dev/packages/intl) |
 
-
-## Ui & Ux
-
-[Figma Ui File](https://www.figma.com/file/Rdklv04Pfd8tz8vlNkjUT0/Weather-App-UI-Design-(Community)?type=design&node-id=2-1397&mode=design&t=IK6EyKq8dlGGIzav-0)
-
-
-## Demo APK
-
- [Download APK File](https://github.com/mrmzee/weather_flutter_app/blob/main/github_media/weather%20moon.apk)
-
-
-## Installation
-
-Clone the Repository:
-
-
-```bash
-  git clone https://github.com/mrmzee/weather_flutter_app
-  cd weather_flutter_app
+## Project structure
 
 ```
-    To make changes to the source code, I recommend using VsCode software.
-## Dependencies
+lib/
+├── bloc/      # Home and search BLoCs
+├── data/      # Data sources, repositories and models
+├── di/        # Dependency registration
+├── ui/        # Screens
+├── widgets/   # Reusable widgets
+└── util/      # Colors, text styles and helpers
+```
 
-**dio:** ^5.4.0
+The UI talks to BLoCs, BLoCs talk to repositories, and repositories talk to a remote (OpenWeatherMap) or local (Hive) data source.
 
-**get_it:** ^7.6.4
+## Getting started
 
-**dartz:** ^0.10.1
+You need Flutter with Dart 3.2.2 or newer, and a free [OpenWeatherMap API key](https://home.openweathermap.org/api_keys).
 
-**flutter_bloc:** ^8.1.3
+1. Clone the repository:
 
-**equatable:** ^2.0.5
+   ```bash
+   git clone https://github.com/mrmzee/weather_flutter_app.git
+   cd weather_flutter_app
+   ```
 
-**hive:** ^2.2.3
+2. Put your API key in `lib/util/weather_key.dart`:
 
-**hive_flutter:** ^1.1.0
+   ```dart
+   const apiKey = 'YOUR_API_KEY';
+   ```
 
-**intl:** ^0.19.0
+3. Install the packages and run the app:
 
-**shared_preferences:** ^2.2.2
+   ```bash
+   flutter pub get
+   flutter run
+   ```
 
+## Design
 
+The UI is based on this [Figma community design](https://www.figma.com/file/Rdklv04Pfd8tz8vlNkjUT0/Weather-App-UI-Design-(Community)?type=design&node-id=2-1397&mode=design&t=IK6EyKq8dlGGIzav-0).
 
-## Dev Dependencies
+## Contributing
 
-**hive_generator:** ^2.0.1
+Issues and pull requests are welcome. Please check the existing issues first and open pull requests against `main`.
 
-**build_runner:** ^2.4.7
+## Acknowledgements
 
+Thanks to [Amir Ahmad Adibi](https://github.com/amirahmadadibi), Saman Farzane and [Soheyl Farzane](https://github.com/soheylfarzane) for their help.
 
+## Author
 
-
-## Pull Requests
-
-I appreciate and encourage the submission of pull requests. Typically, I aim to respond to any issue or request within 24-48 hours. To facilitate the prompt addition of your request, please adhere to the following basic rules:
-
-- Match the document style as closely as possible.
-- Keep pull request titles easy to read and descriptive of changes; this makes them easier to merge.
-- Ensure that pull requests are made against the master branch for this specific repository.
-- Before filing an issue, check for existing issues.
-- Adhere to the established standards, consistent with other projects in this repository.
-- Most importantly, have fun!
-
-## A Special Thanks to 
-
-
-I would like to express my gratitude to those who assisted me during the execution of this project.
-
-- [@AmirAhmad Adibi](https://github.com/amirahmadadibi)
-- SamanFarzane
-- [@SoheylFarzane](https://github.com/soheylfarzane)
-
-
-## 🚀 About Me
-I am [Mohammad Reza](https://github.com/mrmzee) and passionate about programming. I specialize in the Flutter framework and enjoy working on it. I'm always seeking new experiences and love to learn more about programming every day. I'm happy to be on this path and try to share my experiences while benefiting from yours. In the end, I must say that combining music and coffee with programming is one of the best combinations in the world, and I recommend it to every programmer.
-
+[Mohammadreza Mohammadzadeh](https://github.com/mrmzee)
