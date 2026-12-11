@@ -73,6 +73,10 @@ flutter test
 
 Unit tests cover the API parsing, storage models, blocs and cubits. Widget tests cover the main flows with fake data sources. CI also checks formatting, runs the analyzer and builds an Android APK.
 
+## Contributing
+
+Issues and pull requests are welcome. Please read the [contributing guide](https://github.com/mrmzee/.github/blob/main/CONTRIBUTING.md) and the [code of conduct](https://github.com/mrmzee/.github/blob/main/CODE_OF_CONDUCT.md). Report vulnerabilities privately, as described in the [security policy](https://github.com/mrmzee/.github/blob/main/SECURITY.md).
+
 ## Data and credits
 
 - Weather, air quality and city search: [Open-Meteo](https://open-meteo.com), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The free service is for non-commercial use.
@@ -81,4 +85,4 @@ Unit tests cover the API parsing, storage models, blocs and cubits. Widget tests
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). Changes are listed in the [changelog](CHANGELOG.md).
