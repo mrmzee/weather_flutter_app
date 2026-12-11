@@ -11,7 +11,7 @@ dependencies:
   equatable: ^3.0.0
   flutter:
     sdk: flutter
-  flutter_bloc: ^9.1.2
+  flutter_bloc: ^9.1.3
   flutter_localizations:
     sdk: flutter
   geolocator: ^14.2.0
